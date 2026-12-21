@@ -1,7 +1,8 @@
 name: 액티브 ETF 자료 모으기
 on:
   schedule:
-    - cron: "0 13 * * 1-5"   # 월~금 22:00 KST (장 마감 뒤 구성종목이 바뀐 다음)
+    - cron: "30 9 * * 1-5"   # 월~금 18:30 KST (GitHub 예약 실행은 몇 시간 늦을 때가 많아 일찍 잡음)
+    - cron: "30 14 * * 1-5"  # 월~금 23:30 KST (앞 실행이 빠졌을 때 대비, 이미 있으면 건너뜀)
   workflow_dispatch: {}
 permissions:
   contents: write
