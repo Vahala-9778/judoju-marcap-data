@@ -85,6 +85,10 @@ def main():
         sys.exit(f"[etf] ETF 목록이 너무 적음({len(rows)}개) — 네이버 응답이 이상해서 저장 안 함")
     traded = max((r.get("localTradedAt") or "")[:10] for r in rows if r.get("itemCode") in BENCH)
     day = traded or dt.datetime.now(KST).strftime("%Y-%m-%d")
+    now = dt.datetime.now(KST)
+    if day >= now.strftime("%Y-%m-%d") and now.hour < 16:
+        print("[etf] 장 마감 전이라 오늘 자료가 아직 아님 — 저장 안 함 (네이버는 아침부터 날짜를 오늘로 바꿈)")
+        return
     path = os.path.join(OUT, day[:4], f"etf-{day}.json.gz")
     if os.path.exists(path) and "--force" not in sys.argv:
         print("[etf] 이미 저장된 날짜:", day)

@@ -19,5 +19,5 @@
   `data/etf/{연도}/etf-{날짜}.json.gz`로 저장. 로그인 필요 없음.
   ETF마다 가격·NAV·순자산, 운용사·보수, 기간 수익률, 자금 유입, 자산·국가·업종 비중, **상위 10종목과 보유 주식 수**.
 - `data/etf/index.json`: 저장된 날짜 목록(`dates`, `latest`).
-- `.github/workflows/etf.yml`: 월~금 22:00(한국 시간) 자동 실행. 손으로 돌리기: Actions → "액티브 ETF 자료 모으기" → Run workflow.
+- `.github/workflows/etf.yml`: 월~금 18:30·23:30(한국 시간) 자동 실행(이미 받은 날은 건너뜀, 장 마감 전에는 저장 안 함). 손으로 돌리기: Actions → "액티브 ETF 자료 모으기" → Run workflow.
 - 매일 쌓인 상위 10종목 주식 수를 비교해 매니저가 사고판 종목을 봅니다(전체 구성종목이 아니라 상위 10개만이라는 점 주의).
