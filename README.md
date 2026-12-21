@@ -13,3 +13,11 @@
 - `update.py`는 `tools/judoju.py`(대시보드 코드 사본)의 `kr_extend` 규칙으로 KRX 일별 스냅숏을 붙임.
   가장 마지막 날은 다음 날 파일로 종가를 바로잡을 수 있게 한 번 미뤄서 저장.
 - 손으로 돌리기: GitHub 저장소 → Actions → "한국 시세 갱신" → Run workflow.
+
+## 액티브 ETF 자료 (2026-12-21 추가)
+- `collect_etf.py`: 네이버 증권에서 이름에 '액티브'가 들어간 ETF 전부(약 340개)와 비교용 KODEX 200·TIGER 미국S&P500을 받아
+  `data/etf/{연도}/etf-{날짜}.json.gz`로 저장. 로그인 필요 없음.
+  ETF마다 가격·NAV·순자산, 운용사·보수, 기간 수익률, 자금 유입, 자산·국가·업종 비중, **상위 10종목과 보유 주식 수**.
+- `data/etf/index.json`: 저장된 날짜 목록(`dates`, `latest`).
+- `.github/workflows/etf.yml`: 월~금 22:00(한국 시간) 자동 실행. 손으로 돌리기: Actions → "액티브 ETF 자료 모으기" → Run workflow.
+- 매일 쌓인 상위 10종목 주식 수를 비교해 매니저가 사고판 종목을 봅니다(전체 구성종목이 아니라 상위 10개만이라는 점 주의).
