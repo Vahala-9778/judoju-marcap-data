@@ -9,7 +9,7 @@
 
 표준 라이브러리만 씁니다.  사용법: python3 collect_etf.py   (GitHub Actions가 평일 밤 자동 실행)
 """
-import datetime as dt, gzip, json, os, sys, time, urllib.request
+import datetime as dt, gzip, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,17 +32,18 @@ def get(url, tries=4):
 
 
 def num(s):
-    """'1,234' '6,322억' '7.53%' '-' → 숫자(없으면 None)"""
+    """'1,234' '6,322억' '2조 3,400억' '-1조 5억' '7.53%' '-' → 숫자(없으면 None)"""
     if s is None:
         return None
     if isinstance(s, (int, float)):
         return s
-    s = str(s).replace(",", "").replace("%", "").strip()
-    mul = 1
-    if s.endswith("억"):
-        s, mul = s[:-1], 1e8
+    s = str(s).replace(",", "").replace("%", "").replace(" ", "").strip()
+    m = re.fullmatch(r"([-+]?)(?:([\d.]+)조)?(?:([\d.]+)억)?", s)
+    if m and (m.group(2) or m.group(3)):
+        v = float(m.group(2) or 0) * 1e12 + float(m.group(3) or 0) * 1e8
+        return -v if m.group(1) == "-" else v
     try:
-        return float(s) * mul
+        return float(s)
     except ValueError:
         return None
 
